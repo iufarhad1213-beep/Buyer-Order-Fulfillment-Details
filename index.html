@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buyer Order Fulfillment Intelligence - Control Tower</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            background-color: #0b1120;
+            color: #f8fafc;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+        .glow-card {
+            background: #111827;
+            border: 1px solid #1e293b;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        .glow-border-blue {
+            border-color: #3b82f6;
+            box-shadow: 0 0 10px rgba(59, 130, 246, 0.2);
+        }
+        #nodeCanvas {
+            background-color: #030712;
+            cursor: grab;
+            border-radius: 0.75rem;
+        }
+        #nodeCanvas:active {
+            cursor: grabbing;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-6 space-y-6">
+
+    <!-- TOP HEADER / BANNER -->
+    <header class="glow-card rounded-xl p-5 flex flex-col md:flex-row items-center justify-between border-b-2 border-cyan-500">
+        <div class="flex items-center space-x-4">
+            <div class="bg-cyan-950 p-4 rounded-xl border border-cyan-500/30 text-cyan-400">
+                <i class="fa-solid fa-cart-flatbed-suitcases text-3xl"></i>
+            </div>
+            <div>
+                <div class="flex items-center space-x-3">
+                    <h1 class="text-2xl md:text-3xl font-black tracking-wider text-white">BUYER ORDER FULFILLMENT <span class="text-cyan-400">INTELLIGENCE</span></h1>
+                    <span class="bg-cyan-500/10 text-cyan-400 border border-cyan-500/30 text-xs font-semibold px-2.5 py-0.5 rounded-full">Control Tower</span>
+                </div>
+                <p class="text-slate-400 text-sm mt-1">Enterprise Manufacturing Order Control Tower & Executive Decision System</p>
+            </div>
+        </div>
+
+        <!-- Header Quick Badges -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-4 md:mt-0 w-full md:w-auto">
+            <div class="bg-slate-900/80 border border-slate-800 p-2.5 rounded-lg text-center">
+                <i class="fa-solid fa-clock-rotate-left text-cyan-400 mb-1"></i>
+                <p class="text-[10px] text-slate-400 uppercase font-semibold">Real-Time</p>
+                <p class="text-xs font-bold text-white">Monitoring</p>
+            </div>
+            <div class="bg-slate-900/80 border border-slate-800 p-2.5 rounded-lg text-center">
+                <i class="fa-solid fa-chart-line text-blue-400 mb-1"></i>
+                <p class="text-[10px] text-slate-400 uppercase font-semibold">Smart</p>
+                <p class="text-xs font-bold text-white">Analytics</p>
+            </div>
+            <div class="bg-slate-900/80 border border-slate-800 p-2.5 rounded-lg text-center">
+                <i class="fa-solid fa-triangle-exclamation text-amber-400 mb-1"></i>
+                <p class="text-[10px] text-slate-400 uppercase font-semibold">Risk</p>
+                <p class="text-xs font-bold text-white">Alerts</p>
+            </div>
+            <div class="bg-slate-900/80 border border-slate-800 p-2.5 rounded-lg text-center">
+                <i class="fa-solid fa-user-tie text-emerald-400 mb-1"></i>
+                <p class="text-[10px] text-slate-400 uppercase font-semibold">Executive</p>
+                <p class="text-xs font-bold text-white">Insights</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN DASHBOARD GRID -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+        <!-- LEFT PANEL: FEATURES NAVIGATION / MAP -->
+        <aside class="lg:col-span-3 glow-card rounded-xl p-4 space-y-3">
+            <h2 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2 border-b border-slate-800 pb-2">Architecture & Features Map</h2>
+            
+            <div class="flex items-start space-x-3 p-2.5 rounded-lg bg-slate-900/60 hover:bg-slate-800 transition cursor-pointer border border-transparent hover:border-slate-700">
+                <span class="bg-blue-600/20 text-blue-400 font-bold text-xs h-6 w-6 rounded-full flex items-center justify-center shrink-0">1</span>
+                <div>
+                    <h3 class="text-xs font-bold text-slate-200">Global KPI Overview</h3>
+                    <p class="text-[11px] text-slate-400">Monitor Total Orders, Stock, Pending Orders & Required Production.</p>
+                </div>
+            </div>
+
+            <div class="flex items-start space-x-3 p-2.5 rounded-lg bg-slate-900/60 hover:bg-slate-800 transition cursor-pointer border border-transparent hover:border-slate-700">
+                <span class="bg-blue-600/20 text-blue-400 font-bold text-xs h-6 w-6 rounded-full flex items-center justify-center shrink-0">2</span>
+                <div>
+                    <h3 class="text-xs font-bold text-slate-200">Smart Search</h3>
+                    <p class="text-[11px] text-slate-400">Instantly search any Buyer, ART, Model, or Color to locate status.</p>
+                </div>
+            </div>
+
+            <div class="flex items-start space-x-3 p-2.5 rounded-lg bg-slate-900/60 hover:bg-slate-800 transition cursor-pointer border border-transparent hover:border-slate-700">
+                <span class="bg-blue-600/20 text-blue-400 font-bold text-xs h-6 w-6 rounded-full flex items-center justify-center shrink-0">3</span>
+                <div>
+                    <h3 class="text-xs font-bold text-slate-200">Interactive Buyer Map</h3>
+                    <p class="text-[11px] text-slate-400">Visual node cards for active live order quantity and progress.</p>
+                </div>
+            </div>
+
+            <div class="flex items-start space-x-3 p-2.5 rounded-lg bg-slate-900/60 hover:bg-slate-800 transition cursor-pointer border border-transparent hover:border-slate-700">
+                <span class="bg-blue-600/20 text-blue-400 font-bold text-xs h-6 w-6 rounded-full flex items-center justify-center shrink-0">4</span>
+                <div>
+                    <h3 class="text-xs font-bold text-slate-200">Buyer Health Indicator</h3>
+                    <p class="text-[11px] text-slate-400">Healthy (&gt;75%), Watch (45-75%), Critical (&lt;45%) risk levels.</p>
+                </div>
+            </div>
+
+            <div class="flex items-start space-x-3 p-2.5 rounded-lg bg-slate-900/60 hover:bg-slate-800 transition cursor-pointer border border-transparent hover:border-slate-700">
+                <span class="bg-blue-600/20 text-blue-400 font-bold text-xs h-6 w-6 rounded-full flex items-center justify-center shrink-0">5</span>
+                <div>
+                    <h3 class="text-xs font-bold text-slate-200">Executive Alert Center</h3>
+                    <p class="text-[11px] text-slate-400">Highlights critical stock shortages and urgent production priorities.</p>
+                </div>
+            </div>
+
+            <div class="flex items-start space-x-3 p-2.5 rounded-lg bg-slate-900/60 hover:bg-slate-800 transition cursor-pointer border border-transparent hover:border-slate-700">
+                <span class="bg-blue-600/20 text-blue-400 font-bold text-xs h-6 w-6 rounded-full flex items-center justify-center shrink-0">6</span>
+                <div>
+                    <h3 class="text-xs font-bold text-slate-200">Production Planning Summary</h3>
+                    <p class="text-[11px] text-slate-400">Displays total plans and active buyers for capacity planning.</p>
+                </div>
+            </div>
+
+            <div class="flex items-start space-x-3 p-2.5 rounded-lg bg-slate-900/60 hover:bg-slate-800 transition cursor-pointer border border-transparent hover:border-slate-700">
+                <span class="bg-blue-600/20 text-blue-400 font-bold text-xs h-6 w-6 rounded-full flex items-center justify-center shrink-0">7</span>
+                <div>
+                    <h3 class="text-xs font-bold text-slate-200">Export & Reporting</h3>
+                    <p class="text-[11px] text-slate-400">Export executive reports to Excel or PDF with one click.</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- CENTER & RIGHT PANEL: INTERACTIVE DASHBOARD AREA -->
+        <main class="lg:col-span-9 grid grid-cols-1 md:grid-cols-12 gap-6">
+
+            <!-- LEFT KPI CARDS -->
+            <div class="md:col-span-4 space-y-4">
+                <!-- Total Order -->
+                <div class="glow-card rounded-xl p-4 border-l-4 border-blue-500">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="text-xs font-semibold text-slate-400 uppercase">Total Order</p>
+                            <h3 class="text-2xl font-black text-white mt-1">252,097,385</h3>
+                            <p class="text-[10px] text-slate-500 mt-1">Column BD · units</p>
+                        </div>
+                        <i class="fa-solid fa-box text-blue-400 text-xl bg-blue-500/10 p-2.5 rounded-lg"></i>
+                    </div>
+                </div>
+
+                <!-- Total Stock -->
+                <div class="glow-card rounded-xl p-4 border-l-4 border-emerald-500">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="text-xs font-semibold text-slate-400 uppercase">Total Stock</p>
+                            <h3 class="text-2xl font-black text-white mt-1">35,249,130</h3>
+                            <p class="text-[10px] text-slate-500 mt-1">Column L · units</p>
+                        </div>
+                        <i class="fa-solid fa-warehouse text-emerald-400 text-xl bg-emerald-500/10 p-2.5 rounded-lg"></i>
+                    </div>
+                </div>
+
+                <!-- Total Pending -->
+                <div class="glow-card rounded-xl p-4 border-l-4 border-amber-500">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="text-xs font-semibold text-slate-400 uppercase">Total Pending</p>
+                            <h3 class="text-2xl font-black text-white mt-1">52,644,517</h3>
+                            <p class="text-[10px] text-slate-500 mt-1">Column M · units</p>
+                        </div>
+                        <i class="fa-solid fa-clock text-amber-400 text-xl bg-amber-500/10 p-2.5 rounded-lg"></i>
+                    </div>
+                </div>
+
+                <!-- Need to Produce -->
+                <div class="glow-card rounded-xl p-4 border-l-4 border-rose-500">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="text-xs font-semibold text-slate-400 uppercase">Need to Produce</p>
+                            <h3 class="text-2xl font-black text-white mt-1">25,313,571</h3>
+                            <p class="text-[10px] text-slate-500 mt-1">Column BG · units</p>
+                        </div>
+                        <i class="fa-solid fa-industry text-rose-400 text-xl bg-rose-500/10 p-2.5 rounded-lg"></i>
+                    </div>
+                </div>
+
+                <!-- Production Summary -->
+                <div class="glow-card rounded-xl p-4">
+                    <h4 class="text-xs font-bold text-slate-400 uppercase mb-3">Production Planning</h4>
+                    <div class="grid grid-cols-2 gap-2 text-center">
+                        <div class="bg-slate-900 p-2.5 rounded-lg border border-slate-800">
+                            <p class="text-[10px] text-slate-400">Total Plans</p>
+                            <p class="text-lg font-bold text-white">408</p>
+                        </div>
+                        <div class="bg-slate-900 p-2.5 rounded-lg border border-slate-800">
+                            <p class="text-[10px] text-slate-400">Active Buyers</p>
+                            <p class="text-lg font-bold text-cyan-400">146</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT CONTROL TOWER / INTERACTIVE NODE MAP -->
+            <div class="md:col-span-8 flex flex-col space-y-4">
+                
+                <!-- Search Bar & Action Buttons -->
+                <div class="glow-card rounded-xl p-3 flex flex-wrap items-center justify-between gap-3">
+                    <div class="relative flex-1 min-w-[200px]">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-slate-400 text-sm"></i>
+                        <input type="text" id="searchInput" placeholder="Search buyer, ART, model or color..." class="w-full bg-slate-900 border border-slate-700 rounded-lg pl-9 pr-4 py-1.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500">
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <button class="bg-slate-800 hover:bg-slate-700 text-slate-200 px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-700"><i class="fa-solid fa-file-excel text-emerald-500 mr-1"></i> Excel</button>
+                        <button class="bg-slate-800 hover:bg-slate-700 text-slate-200 px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-700"><i class="fa-solid fa-file-pdf text-rose-500 mr-1"></i> PDF</button>
+                    </div>
+                </div>
+
+                <!-- CANVAS NODE MAP CONTAINER -->
+                <div class="glow-card rounded-xl p-3 border border-cyan-900/30 flex flex-col justify-between relative min-h-[410px]">
+                    <div class="flex justify-between items-center text-xs text-slate-400 border-b border-slate-800/80 pb-2 mb-2">
+                        <span class="flex items-center font-bold text-slate-200"><i class="fa-solid fa-diagram-project text-cyan-400 mr-2"></i> Interactive Buyer Node Map</span>
+                        <span class="text-[11px] text-slate-400"><i class="fa-solid fa-hand-pointer mr-1"></i> Drag to pan | Click buyer node</span>
+                    </div>
+
+                    <!-- Interactive Canvas -->
+                    <div class="relative w-full h-[320px] overflow-hidden rounded-lg">
+                        <canvas id="nodeCanvas" width="700" height="320" class="w-full h-full"></canvas>
+
+                        <!-- Floating Inspector Card (Image Node Style) -->
+                        <div id="buyerInspector" class="absolute top-4 left-4 bg-slate-900/90 border border-cyan-500/60 rounded-lg p-3 shadow-2xl w-52 glow-border-blue hidden backdrop-blur-md">
+                            <div class="flex justify-between items-center border-b border-slate-800 pb-1.5 mb-2">
+                                <h4 id="insName" class="font-bold text-white text-sm">H&M</h4>
+                                <span id="insStatus" class="bg-emerald-500/20 text-emerald-400 text-[10px] px-2 py-0.5 rounded font-semibold">Healthy</span>
+                            </div>
+                            <div class="space-y-1 text-[11px]">
+                                <div class="flex justify-between text-slate-400"><span>Total Order:</span> <span id="insOrder" class="text-white font-semibold">19,089,944</span></div>
+                                <div class="flex justify-between text-slate-400"><span>Produced:</span> <span id="insProduced" class="text-emerald-400 font-semibold">17,320,450</span></div>
+                                <div class="flex justify-between text-slate-400"><span>Stock:</span> <span id="insStock" class="text-white font-semibold">1,250,880</span></div>
+                                <div class="flex justify-between text-slate-400"><span>Pending:</span> <span id="insPending" class="text-amber-400 font-semibold">518,614</span></div>
+                            </div>
+                            <button class="w-full mt-2.5 bg-cyan-600 hover:bg-cyan-500 text-white text-[10px] font-bold py-1 rounded transition">View Full Details</button>
+                        </div>
+
+                        <!-- Zoom Controls -->
+                        <div class="absolute bottom-3 right-3 flex flex-col space-y-1">
+                            <button id="zoomIn" class="bg-slate-800/80 hover:bg-slate-700 text-white h-7 w-7 rounded flex items-center justify-center border border-slate-700 text-xs"><i class="fa-solid fa-plus"></i></button>
+                            <button id="zoomOut" class="bg-slate-800/80 hover:bg-slate-700 text-white h-7 w-7 rounded flex items-center justify-center border border-slate-700 text-xs"><i class="fa-solid fa-minus"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- Map Legend -->
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400 pt-2 border-t border-slate-800 mt-2">
+                        <div class="flex items-center space-x-3">
+                            <span class="flex items-center"><span class="h-2.5 w-2.5 rounded-full bg-emerald-500 mr-1.5"></span> Healthy (&gt;75%)</span>
+                            <span class="flex items-center"><span class="h-2.5 w-2.5 rounded-full bg-amber-500 mr-1.5"></span> Watch (45-75%)</span>
+                            <span class="flex items-center"><span class="h-2.5 w-2.5 rounded-full bg-rose-500 mr-1.5"></span> Critical (&lt;45%)</span>
+                        </div>
+                        <div class="text-[10px] text-slate-500">146 Active Buyer Clusters</div>
+                    </div>
+                </div>
+
+                <!-- Alert Stats Footer -->
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="bg-rose-950/30 border border-rose-900/50 p-3 rounded-xl flex items-center justify-between">
+                        <div class="flex items-center space-x-3">
+                            <i class="fa-solid fa-triangle-exclamation text-rose-500 text-lg"></i>
+                            <div>
+                                <p class="text-xs font-bold text-rose-200">Critical Stock Alert</p>
+                                <p class="text-[10px] text-rose-400/80">Immediate inventory action needed</p>
+                            </div>
+                        </div>
+                        <span class="text-lg font-black text-rose-400">25</span>
+                    </div>
+
+                    <div class="bg-amber-950/30 border border-amber-900/50 p-3 rounded-xl flex items-center justify-between">
+                        <div class="flex items-center space-x-3">
+                            <i class="fa-solid fa-circle-exclamation text-amber-500 text-lg"></i>
+                            <div>
+                                <p class="text-xs font-bold text-amber-200">Urgent Production</p>
+                                <p class="text-[10px] text-amber-400/80">High risk delivery schedules</p>
+                            </div>
+                        </div>
+                        <span class="text-lg font-black text-amber-400">20</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- EXECUTIVE PRESENTATION FOOTER SECTION -->
+    <footer class="grid grid-cols-1 md:grid-cols-4 gap-4 pt-4 border-t border-slate-800">
+        <!-- Business Problems -->
+        <div class="glow-card rounded-xl p-4 border-t-2 border-rose-500">
+            <h3 class="text-xs font-bold text-rose-400 uppercase tracking-wider mb-3 flex items-center">
+                <i class="fa-solid fa-circle-xmark mr-2"></i> Business Problems
+            </h3>
+            <ul class="text-[11px] text-slate-300 space-y-1.5">
+                <li class="flex items-start"><i class="fa-solid fa-xmark text-rose-500 mr-2 mt-0.5"></i> Orders scattered across multiple Excel files.</li>
+                <li class="flex items-start"><i class="fa-solid fa-xmark text-rose-500 mr-2 mt-0.5"></i> No centralized fulfillment monitoring.</li>
+                <li class="flex items-start"><i class="fa-solid fa-xmark text-rose-500 mr-2 mt-0.5"></i> Hard to identify production bottlenecks.</li>
+                <li class="flex items-start"><i class="fa-solid fa-xmark text-rose-500 mr-2 mt-0.5"></i> Executives lacked real-time visibility.</li>
+            </ul>
+        </div>
+
+        <!-- Solution -->
+        <div class="glow-card rounded-xl p-4 border-t-2 border-emerald-500">
+            <h3 class="text-xs font-bold text-emerald-400 uppercase tracking-wider mb-3 flex items-center">
+                <i class="fa-solid fa-lightbulb mr-2"></i> Core Solution
+            </h3>
+            <ul class="text-[11px] text-slate-300 space-y-1.5">
+                <li class="flex items-start"><i class="fa-solid fa-check text-emerald-400 mr-2 mt-0.5"></i> Real-time KPI & Buyer Health Scoring.</li>
+                <li class="flex items-start"><i class="fa-solid fa-check text-emerald-400 mr-2 mt-0.5"></i> Interactive Buyer Intelligence Map.</li>
+                <li class="flex items-start"><i class="fa-solid fa-check text-emerald-400 mr-2 mt-0.5"></i> Automated stock & production alerts.</li>
+                <li class="flex items-start"><i class="fa-solid fa-check text-emerald-400 mr-2 mt-0.5"></i> One-click Excel & PDF reporting.</li>
+            </ul>
+        </div>
+
+        <!-- Business Impact -->
+        <div class="glow-card rounded-xl p-4 border-t-2 border-blue-500">
+            <h3 class="text-xs font-bold text-blue-400 uppercase tracking-wider mb-3 flex items-center">
+                <i class="fa-solid fa-chart-line mr-2"></i> Business Impact
+            </h3>
+            <ul class="text-[11px] text-slate-300 space-y-1.5">
+                <li class="flex items-start"><i class="fa-solid fa-arrow-trend-up text-blue-400 mr-2 mt-0.5"></i> Faster production decision-making.</li>
+                <li class="flex items-start"><i class="fa-solid fa-arrow-trend-up text-blue-400 mr-2 mt-0.5"></i> Reduced manual reporting effort.</li>
+                <li class="flex items-start"><i class="fa-solid fa-arrow-trend-up text-blue-400 mr-2 mt-0.5"></i> Early detection of stock shortages.</li>
+                <li class="flex items-start"><i class="fa-solid fa-arrow-trend-up text-blue-400 mr-2 mt-0.5"></i> Scalable enterprise dashboard platform.</li>
+            </ul>
+        </div>
+
+        <!-- Tools & Tech Stack -->
+        <div class="glow-card rounded-xl p-4 border-t-2 border-amber-500">
+            <h3 class="text-xs font-bold text-amber-400 uppercase tracking-wider mb-3 flex items-center">
+                <i class="fa-solid fa-code mr-2"></i> Tools & Tech Stack
+            </h3>
+            <div class="flex flex-wrap gap-1.5 text-[10px]">
+                <span class="bg-slate-800 text-slate-300 border border-slate-700 px-2 py-1 rounded">HTML5 Canvas</span>
+                <span class="bg-slate-800 text-slate-300 border border-slate-700 px-2 py-1 rounded">CSS3 / Tailwind</span>
+                <span class="bg-slate-800 text-slate-300 border border-slate-700 px-2 py-1 rounded">JavaScript (ES6)</span>
+                <span class="bg-slate-800 text-slate-300 border border-slate-700 px-2 py-1 rounded">Node-Graph Visualizer</span>
+                <span class="bg-slate-800 text-slate-300 border border-slate-700 px-2 py-1 rounded">Responsive UI</span>
+                <span class="bg-slate-800 text-slate-300 border border-slate-700 px-2 py-1 rounded">Excel Data Integration</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- VALUE PROPOSITION BANNER -->
+    <div class="glow-card rounded-xl p-4 bg-gradient-to-r from-slate-900 via-cyan-950 to-slate-900 border border-cyan-500/40 text-center">
+        <p class="text-xs md:text-sm font-semibold text-slate-200">
+            <i class="fa-solid fa-star text-amber-400 mr-2"></i>
+            <span class="text-cyan-400 font-bold uppercase tracking-wider">VALUE PROPOSITION:</span> A real-time manufacturing control tower that transforms buyer orders, production, inventory, and fulfillment data into actionable executive insights.
+        </p>
+    </div>
+
+    <!-- CANVAS INTERACTIVE NODE MAP SCRIPT -->
+    <script>
+        const canvas = document.getElementById('nodeCanvas');
+        const ctx = canvas.getContext('2d');
+
+        // Generate Buyer Node Data
+        const buyers = [
+            { id: 1, name: 'H&M', x: 280, y: 150, r: 18, color: '#10b981', order: '19,089,944', produced: '17,320,450', stock: '1,250,880', pending: '518,614', status: 'Healthy' },
+            { id: 2, name: 'OLD NAVY', x: 420, y: 90, r: 15, color: '#f59e0b', order: '21,184,275', produced: '13,769,778', stock: '2,100,000', pending: '5,314,497', status: 'Watch' },
+            { id: 3, name: 'PRIMARK', x: 550, y: 190, r: 20, color: '#10b981', order: '47,261,938', produced: '41,580,000', stock: '3,200,000', pending: '2,481,938', status: 'Healthy' },
+            { id: 4, name: 'DECATHLON', x: 480, y: 260, r: 14, color: '#f43f5e', order: '11,541,318', produced: '4,616,527', stock: '800,000', pending: '6,124,791', status: 'Critical' },
+            { id: 5, name: 'GEORGE', x: 310, y: 250, r: 16, color: '#10b981', order: '34,161,280', produced: '30,000,000', stock: '2,100,000', pending: '2,061,280', status: 'Healthy' },
+            { id: 6, name: 'C&A', x: 200, y: 210, r: 13, color: '#10b981', order: '18,415,912', produced: '16,200,000', stock: '1,100,000', pending: '1,115,912', status: 'Healthy' },
+            { id: 7, name: 'TARGET', x: 180, y: 100, r: 12, color: '#f59e0b', order: '14,200,000', produced: '9,000,000', stock: '1,500,000', pending: '3,700,000', status: 'Watch' }
+        ];
+
+        // Add 30 Background Micro-Nodes for cluster effect
+        for (let i = 0; i < 35; i++) {
+            buyers.push({
+                id: 10 + i,
+                name: '',
+                x: Math.random() * 600 + 50,
+                y: Math.random() * 260 + 30,
+                r: Math.random() * 4 + 3,
+                color: Math.random() > 0.3 ? '#1e293b' : '#334155'
+            });
+        }
+
+        // Connect Nodes with Lines
+        const connections = [
+            [1, 2], [1, 6], [1, 5], [2, 3], [3, 4], [5, 4], [6, 7], [1, 7]
+        ];
+
+        let scale = 1;
+        let originX = 0;
+        let originY = 0;
+
+        function draw() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.save();
+            ctx.translate(originX, originY);
+            ctx.scale(scale, scale);
+
+            // Draw Lines
+            ctx.strokeStyle = 'rgba(51, 65, 85, 0.4)';
+            ctx.lineWidth = 1;
+            connections.forEach(conn => {
+                const b1 = buyers.find(b => b.id === conn[0]);
+                const b2 = buyers.find(b => b.id === conn[1]);
+                if (b1 && b2) {
+                    ctx.beginPath();
+                    ctx.moveTo(b1.x, b1.y);
+                    ctx.lineTo(b2.x, b2.y);
+                    ctx.stroke();
+                }
+            });
+
+            // Draw Nodes
+            buyers.forEach(b => {
+                ctx.beginPath();
+                ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+                ctx.fillStyle = b.color;
+                ctx.fill();
+
+                if (b.name) {
+                    ctx.shadowColor = b.color;
+                    ctx.shadowBlur = 8;
+                    ctx.fillStyle = '#ffffff';
+                    ctx.font = 'bold 9px sans-serif';
+                    ctx.fillText(b.name, b.x - (b.name.length * 2.5), b.y + b.r + 12);
+                    ctx.shadowBlur = 0;
+                }
+            });
+
+            ctx.restore();
+        }
+
+        // Node Click Interaction
+        canvas.addEventListener('click', function(e) {
+            const rect = canvas.getBoundingClientRect();
+            const mouseX = (e.clientX - rect.left - originX) / scale;
+            const mouseY = (e.clientY - rect.top - originY) / scale;
+
+            const clickedBuyer = buyers.find(b => b.name && Math.hypot(b.x - mouseX, b.y - mouseY) < b.r + 5);
+
+            const inspector = document.getElementById('buyerInspector');
+            if (clickedBuyer) {
+                document.getElementById('insName').innerText = clickedBuyer.name;
+                document.getElementById('insStatus').innerText = clickedBuyer.status;
+                document.getElementById('insOrder').innerText = clickedBuyer.order;
+                document.getElementById('insProduced').innerText = clickedBuyer.produced;
+                document.getElementById('insStock').innerText = clickedBuyer.stock;
+                document.getElementById('insPending').innerText = clickedBuyer.pending;
+                inspector.classList.remove('hidden');
+            } else {
+                inspector.classList.add('hidden');
+            }
+        });
+
+        // Zoom Controls
+        document.getElementById('zoomIn').onclick = () => { scale *= 1.15; draw(); };
+        document.getElementById('zoomOut').onclick = () => { scale /= 1.15; draw(); };
+
+        draw();
+    </script>
+</body>
+</html>
